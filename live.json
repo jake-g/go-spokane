@@ -1,0 +1,963 @@
+{
+  "updatedAt": "2026-12-22T20:35:49.589Z",
+  "wsdotTravelTimes": {
+    "fetchedAt": "2026-12-22T20:35:49.517Z",
+    "segments": [
+      {
+        "id": 5,
+        "name": "Bellevue-Issaquah",
+        "description": "Downtown Bellevue to Issaquah",
+        "road": "405",
+        "direction": "EB",
+        "isHov": false,
+        "isI90": true,
+        "currentMin": 11,
+        "averageMin": 9,
+        "deltaMin": 2,
+        "distanceMi": 9.3,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 93,
+        "name": "Bellevue-Seattle via 90",
+        "description": "Downtown Bellevue to Downtown Seattle using I-90",
+        "road": "405",
+        "direction": "WB",
+        "isHov": false,
+        "isI90": true,
+        "currentMin": 13,
+        "averageMin": 11,
+        "deltaMin": 2,
+        "distanceMi": 10.6,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 8,
+        "name": "Issaquah-Bellevue",
+        "description": "Issaquah to Downtown Bellevue",
+        "road": "090",
+        "direction": "WB",
+        "isHov": false,
+        "isI90": true,
+        "currentMin": 10,
+        "averageMin": 9,
+        "deltaMin": 1,
+        "distanceMi": 9.3,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 73,
+        "name": "Issaquah-Seattle",
+        "description": "Issaquah to Downtown Seattle",
+        "road": "090",
+        "direction": "WB",
+        "isHov": false,
+        "isI90": true,
+        "currentMin": 15,
+        "averageMin": 15,
+        "deltaMin": 0,
+        "distanceMi": 15.6,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 83,
+        "name": "Redmond-Seattle via 90",
+        "description": "Redmond to Downtown Seattle via I-90",
+        "road": "520",
+        "direction": "WB",
+        "isHov": false,
+        "isI90": true,
+        "currentMin": 21,
+        "averageMin": 18,
+        "deltaMin": 3,
+        "distanceMi": 18.1,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 96,
+        "name": "Seattle-Bellevue via 90",
+        "description": "Downtown Seattle to Downtown Bellevue via I-90",
+        "road": "005",
+        "direction": "EB",
+        "isHov": false,
+        "isI90": true,
+        "currentMin": 15,
+        "averageMin": 14,
+        "deltaMin": 1,
+        "distanceMi": 10.4,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 74,
+        "name": "Seattle-Issaquah",
+        "description": "Downtown Seattle to Issaquah",
+        "road": "005",
+        "direction": "EB",
+        "isHov": false,
+        "isI90": true,
+        "currentMin": 19,
+        "averageMin": 19,
+        "deltaMin": 0,
+        "distanceMi": 15.7,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 84,
+        "name": "Seattle-Redmond via 90",
+        "description": "Downtown Seattle to Redmond via I-90",
+        "road": "005",
+        "direction": "EB",
+        "isHov": false,
+        "isI90": true,
+        "currentMin": 22,
+        "averageMin": 21,
+        "deltaMin": 1,
+        "distanceMi": 17.4,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 294,
+        "name": "Seattle-Woodinville via 90",
+        "description": "Downtown Seattle to Woodinville",
+        "road": "005",
+        "direction": "EB",
+        "isHov": false,
+        "isI90": true,
+        "currentMin": 25,
+        "averageMin": 24,
+        "deltaMin": 1,
+        "distanceMi": 20.6,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 59,
+        "name": "Woodinville-Seattle via 90",
+        "description": "I-405 SB at NE 160th St (MP 23) to I-5 NB at I-5 @ University S",
+        "road": "405",
+        "direction": "WB",
+        "isHov": false,
+        "isI90": true,
+        "currentMin": 23,
+        "averageMin": 21,
+        "deltaMin": 2,
+        "distanceMi": 20.8,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 6,
+        "name": "Bellevue-Issaquah HOV",
+        "description": "Downtown Bellevue to Issaquah using HOV lanes",
+        "road": "405",
+        "direction": "EB",
+        "isHov": true,
+        "isI90": true,
+        "currentMin": 11,
+        "averageMin": 9,
+        "deltaMin": 2,
+        "distanceMi": 9.3,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 94,
+        "name": "Bellevue-Seattle via 90 HOV",
+        "description": "Downtown Bellevue to Downtown Seattle via I-90 using HOV lanes",
+        "road": "405",
+        "direction": "WB",
+        "isHov": true,
+        "isI90": true,
+        "currentMin": 12,
+        "averageMin": 11,
+        "deltaMin": 1,
+        "distanceMi": 10.6,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 7,
+        "name": "Issaquah-Bellevue HOV",
+        "description": "Issaquah to Downtown Bellevue using HOV lanes",
+        "road": "090",
+        "direction": "WB",
+        "isHov": true,
+        "isI90": true,
+        "currentMin": 9,
+        "averageMin": 9,
+        "deltaMin": 0,
+        "distanceMi": 9.3,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 71,
+        "name": "Issaquah-Seattle HOV",
+        "description": "Issaquah to Downtown Seattle using HOV lanes",
+        "road": "090",
+        "direction": "WB",
+        "isHov": true,
+        "isI90": true,
+        "currentMin": 15,
+        "averageMin": 15,
+        "deltaMin": 0,
+        "distanceMi": 15.6,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 81,
+        "name": "Redmond-Seattle via 90 HOV",
+        "description": "Redmond to Downtown Seattle using HOV lanes via I-90",
+        "road": "520",
+        "direction": "WB",
+        "isHov": true,
+        "isI90": true,
+        "currentMin": 20,
+        "averageMin": 18,
+        "deltaMin": 2,
+        "distanceMi": 18.3,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 95,
+        "name": "Seattle-Bellevue via 90 HOV",
+        "description": "Downtown Seattle to Downtown Bellevue via I-90 using HOV lanes",
+        "road": "005",
+        "direction": "EB",
+        "isHov": true,
+        "isI90": true,
+        "currentMin": 14,
+        "averageMin": 14,
+        "deltaMin": 0,
+        "distanceMi": 10.4,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 72,
+        "name": "Seattle-Issaquah HOV",
+        "description": "Downtown Seattle to Issaquah using HOV lanes",
+        "road": "005",
+        "direction": "EB",
+        "isHov": true,
+        "isI90": true,
+        "currentMin": 18,
+        "averageMin": 18,
+        "deltaMin": 0,
+        "distanceMi": 15,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      },
+      {
+        "id": 82,
+        "name": "Seattle-Redmond via 90 HOV",
+        "description": "Downtown Seattle to Redmond via I-90 using HOV lanes",
+        "road": "005",
+        "direction": "EB",
+        "isHov": true,
+        "isI90": true,
+        "currentMin": 21,
+        "averageMin": 21,
+        "deltaMin": 0,
+        "distanceMi": 17.4,
+        "updatedAt": "2026-12-22T20:30:00.000Z"
+      }
+    ]
+  },
+  "wsdotPasses": {
+    "fetchedAt": "2026-12-22T20:35:49.589Z",
+    "passes": {
+      "blewett pass us 97": {
+        "name": "Blewett Pass US 97",
+        "tempF": 28,
+        "weather": "Clear skies.",
+        "roadCondition": "Compact snow and ice.",
+        "ebRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
+        "wbRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
+        "closed": false,
+        "advisoryActive": true,
+        "updatedAt": "2026-12-22T19:15:02.180Z"
+      },
+      "cayuse pass sr 123": {
+        "name": "Cayuse Pass SR 123",
+        "tempF": 36,
+        "weather": "",
+        "roadCondition": "SR 123 Cayuse Pass is closed for the season. For outdoor recreational information visit the Mount Rainier National Park road status page: https://www.nps.gov/mora/planyourvisit/road-status.htm",
+        "ebRestriction": "Closed for the season",
+        "wbRestriction": "Closed for the season",
+        "closed": true,
+        "advisoryActive": true,
+        "updatedAt": "2026-12-11T07:48:33.780Z"
+      },
+      "chinook pass sr 410": {
+        "name": "Chinook Pass SR 410",
+        "tempF": 0,
+        "weather": "",
+        "roadCondition": "SR 410 Chinook Pass is closed for the season due to adverse conditions and avalanche risk. Eastbound closure is at milepost 57, Crystal Mountain Boulevard, 12 miles west of the summit. Westbound closure is at milepost 74.5, Morse Creek, 5 miles east of the summit.",
+        "ebRestriction": "Closed for the season",
+        "wbRestriction": "Closed for the season",
+        "closed": true,
+        "advisoryActive": true,
+        "updatedAt": "2026-12-11T07:40:52.780Z"
+      },
+      "crystal to greenwater sr 410": {
+        "name": "Crystal to Greenwater SR 410",
+        "tempF": 17,
+        "weather": "Clear Skies.",
+        "roadCondition": "Bare with compact snow & ice in places.",
+        "ebRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
+        "wbRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
+        "closed": false,
+        "advisoryActive": true,
+        "updatedAt": "2026-12-22T15:01:49.000Z"
+      },
+      "disautel pass sr 155": {
+        "name": "Disautel Pass SR 155",
+        "tempF": 9,
+        "weather": "Clear skies.",
+        "roadCondition": "Compact snow and ice.",
+        "ebRestriction": "No restrictions",
+        "wbRestriction": "No restrictions",
+        "closed": false,
+        "advisoryActive": false,
+        "updatedAt": "2026-12-22T15:00:52.710Z"
+      },
+      "loup loup pass sr 20": {
+        "name": "Loup Loup Pass SR 20",
+        "tempF": 24,
+        "weather": "Clear skies.",
+        "roadCondition": "Compact snow and ice.",
+        "ebRestriction": "No restrictions",
+        "wbRestriction": "No restrictions",
+        "closed": false,
+        "advisoryActive": false,
+        "updatedAt": "2026-12-22T18:54:05.200Z"
+      },
+      "manastash ridge i-82": {
+        "name": "Manastash Ridge I-82",
+        "tempF": 26,
+        "weather": "Clear",
+        "roadCondition": "Bare and dry, wet in places.",
+        "ebRestriction": "No restrictions",
+        "wbRestriction": "No restrictions",
+        "closed": false,
+        "advisoryActive": true,
+        "updatedAt": "2026-12-22T14:55:15.460Z"
+      },
+      "mt. baker hwy sr 542": {
+        "name": "Mt. Baker Hwy SR 542",
+        "tempF": 18,
+        "weather": "Clear skies.",
+        "roadCondition": "Bare and wet with compact snow and ice in places.",
+        "ebRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
+        "wbRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
+        "closed": false,
+        "advisoryActive": true,
+        "updatedAt": "2026-12-22T13:15:35.127Z"
+      },
+      "north cascade hwy sr 20": {
+        "name": "North Cascade Hwy SR 20",
+        "tempF": 0,
+        "weather": "",
+        "roadCondition": "SR 20 North Cascades Highway is closed for the winter from the Ross Dam trailhead at milepost 134, across Washington and Rainy passes, to the Silver Star Gate at Milepost 171, 21 miles west of Winthrop.",
+        "ebRestriction": "Closed for the season",
+        "wbRestriction": "Closed for the season",
+        "closed": true,
+        "advisoryActive": false,
+        "updatedAt": "2026-12-08T15:45:31.533Z"
+      },
+      "satus pass us 97": {
+        "name": "Satus Pass US 97",
+        "tempF": 29,
+        "weather": "Sunny skies",
+        "roadCondition": "Bare and wet",
+        "ebRestriction": "No restrictions",
+        "wbRestriction": "No restrictions",
+        "closed": false,
+        "advisoryActive": true,
+        "updatedAt": "2026-12-22T18:41:45.137Z"
+      },
+      "sherman pass sr 20": {
+        "name": "Sherman Pass SR 20",
+        "tempF": 8,
+        "weather": "Overcast",
+        "roadCondition": "Compact snow and ice.",
+        "ebRestriction": "No restrictions",
+        "wbRestriction": "No restrictions",
+        "closed": false,
+        "advisoryActive": true,
+        "updatedAt": "2026-12-22T14:08:31.153Z"
+      },
+      "snoqualmie pass i-90": {
+        "name": "Snoqualmie Pass I-90",
+        "tempF": 29,
+        "weather": "Clear skies",
+        "roadCondition": "Bare and wet with slush in places.",
+        "ebRestriction": "No restrictions",
+        "wbRestriction": "No restrictions",
+        "closed": false,
+        "advisoryActive": true,
+        "updatedAt": "2026-12-22T19:48:24.643Z"
+      },
+      "stevens pass us 2": {
+        "name": "Stevens Pass US 2",
+        "tempF": 20,
+        "weather": "Clear skies.",
+        "roadCondition": "Compact snow.",
+        "ebRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
+        "wbRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
+        "closed": false,
+        "advisoryActive": true,
+        "updatedAt": "2026-12-22T18:55:29.850Z"
+      },
+      "tiger mountain sr18": {
+        "name": "Tiger Mountain SR18",
+        "tempF": 32,
+        "weather": "Bare and wet.",
+        "roadCondition": "",
+        "ebRestriction": "No restrictions",
+        "wbRestriction": "No restrictions",
+        "closed": false,
+        "advisoryActive": true,
+        "updatedAt": "2026-12-21T16:45:34.687Z"
+      },
+      "wauconda pass sr 20": {
+        "name": "Wauconda Pass SR 20",
+        "tempF": 18,
+        "weather": "Clear skies.",
+        "roadCondition": "Mostly bare and wet, with compact snow and ice in places.",
+        "ebRestriction": "No restrictions",
+        "wbRestriction": "No restrictions",
+        "closed": false,
+        "advisoryActive": false,
+        "updatedAt": "2026-12-22T15:14:30.063Z"
+      },
+      "white pass  us 12": {
+        "name": "White Pass  US 12",
+        "tempF": 20,
+        "weather": "Clear skies",
+        "roadCondition": "Mostly bare and wet with compact snow and slush in places",
+        "ebRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
+        "wbRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
+        "closed": false,
+        "advisoryActive": true,
+        "updatedAt": "2026-12-22T20:11:20.090Z"
+      }
+    }
+  },
+  "eia": {
+    "wa": 4.06,
+    "waPrev": 4.136,
+    "seattle": 4.368,
+    "seattlePrev": 4.423,
+    "period": "2026-12-21",
+    "usedDemoKey": false,
+    "live": true,
+    "fetchedAt": "2026-12-22T20:02:19.614Z"
+  },
+  "tomtom": {
+    "fetchedAt": "2026-12-22T20:07:41.008Z",
+    "i90_eb": {
+      "2026-12-22T12:00": {
+        "travelMin": 247,
+        "delayMin": 0,
+        "noTrafficMin": 237,
+        "distanceMiles": 281.07104509663566,
+        "interpolated": false
+      },
+      "2026-12-22T15:00": {
+        "travelMin": 247,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": false
+      },
+      "2026-12-22T18:00": {
+        "travelMin": 244,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": false
+      },
+      "2026-12-22T21:00": {
+        "travelMin": 237,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": false
+      },
+      "2026-12-23T00:00": {
+        "travelMin": 236,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": false
+      },
+      "2026-12-23T03:00": {
+        "travelMin": 243,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": false
+      },
+      "2026-12-23T06:00": {
+        "travelMin": 247,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": false
+      },
+      "2026-12-23T09:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": false
+      },
+      "2026-12-23T12:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 237,
+        "distanceMiles": 281.07104509663566,
+        "interpolated": false
+      },
+      "2026-12-23T15:00": {
+        "travelMin": 245,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": false
+      },
+      "2026-12-23T18:00": {
+        "travelMin": 243,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": false
+      },
+      "2026-12-23T21:00": {
+        "travelMin": 237,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": false
+      },
+      "2026-12-23T23:00": {
+        "travelMin": 236,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": false
+      },
+      "2026-12-22T13:00": {
+        "travelMin": 247,
+        "delayMin": 0,
+        "noTrafficMin": 237,
+        "distanceMiles": 281.07104509663566,
+        "interpolated": true
+      },
+      "2026-12-22T14:00": {
+        "travelMin": 247,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 281.07104509663566,
+        "interpolated": true
+      },
+      "2026-12-22T16:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-22T17:00": {
+        "travelMin": 245,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-22T19:00": {
+        "travelMin": 242,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-22T20:00": {
+        "travelMin": 239,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-22T22:00": {
+        "travelMin": 237,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-22T23:00": {
+        "travelMin": 236,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T01:00": {
+        "travelMin": 238,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T02:00": {
+        "travelMin": 241,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T04:00": {
+        "travelMin": 244,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T05:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T07:00": {
+        "travelMin": 247,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T08:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T10:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T11:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 237,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T13:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 237,
+        "distanceMiles": 281.07104509663566,
+        "interpolated": true
+      },
+      "2026-12-23T14:00": {
+        "travelMin": 245,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 281.07104509663566,
+        "interpolated": true
+      },
+      "2026-12-23T16:00": {
+        "travelMin": 244,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T17:00": {
+        "travelMin": 244,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T19:00": {
+        "travelMin": 241,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T20:00": {
+        "travelMin": 239,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-23T22:00": {
+        "travelMin": 237,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      }
+    },
+    "i90_wb": {
+      "2026-12-22T12:00": {
+        "travelMin": 247,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 279.6679889445637,
+        "interpolated": false
+      },
+      "2026-12-22T15:00": {
+        "travelMin": 245,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": false
+      },
+      "2026-12-22T18:00": {
+        "travelMin": 241,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": false
+      },
+      "2026-12-22T21:00": {
+        "travelMin": 236,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": false
+      },
+      "2026-12-23T00:00": {
+        "travelMin": 236,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": false
+      },
+      "2026-12-23T03:00": {
+        "travelMin": 240,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": false
+      },
+      "2026-12-23T06:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": false
+      },
+      "2026-12-23T09:00": {
+        "travelMin": 244,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": false
+      },
+      "2026-12-23T12:00": {
+        "travelMin": 247,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": false
+      },
+      "2026-12-23T15:00": {
+        "travelMin": 245,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": false
+      },
+      "2026-12-23T18:00": {
+        "travelMin": 241,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": false
+      },
+      "2026-12-23T21:00": {
+        "travelMin": 236,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": false
+      },
+      "2026-12-23T23:00": {
+        "travelMin": 235,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": false
+      },
+      "2026-12-22T13:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 279.6679889445637,
+        "interpolated": true
+      },
+      "2026-12-22T14:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.6679889445637,
+        "interpolated": true
+      },
+      "2026-12-22T16:00": {
+        "travelMin": 244,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-22T17:00": {
+        "travelMin": 242,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-22T19:00": {
+        "travelMin": 239,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-22T20:00": {
+        "travelMin": 238,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-22T22:00": {
+        "travelMin": 236,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-22T23:00": {
+        "travelMin": 236,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T01:00": {
+        "travelMin": 237,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T02:00": {
+        "travelMin": 239,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T04:00": {
+        "travelMin": 242,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T05:00": {
+        "travelMin": 244,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T07:00": {
+        "travelMin": 245,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T08:00": {
+        "travelMin": 245,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T10:00": {
+        "travelMin": 245,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T11:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T13:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T14:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T16:00": {
+        "travelMin": 244,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T17:00": {
+        "travelMin": 242,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T19:00": {
+        "travelMin": 239,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T20:00": {
+        "travelMin": 238,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-23T22:00": {
+        "travelMin": 236,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      }
+    }
+  },
+  "stationGas": null
+}
