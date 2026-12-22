@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1e4a38" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231e4a38'/%3E%3Cpolygon points='8,50 28,16 48,50' fill='%23f4f5f0'/%3E%3Cpolygon points='30,50 44,26 56,50' fill='%23b7dcc3'/%3E%3C/svg%3E" />
+    <title>go-spokane — PNW highway &amp; I-90 commute</title>
+    <style>
+      :root {
+        --bg: #f6f6ef;
+        --sheet: #f6f6ef;
+        --card: #ffffff;
+        --soft: #efefea;
+        --bar: #e7e7e0;
+        --ink: #111111;
+        --muted: #5a5a52;
+        --rule: #d5d5cc;
+        --rule-strong: #9e9e93;
+        --pine: #1e4a38;
+        --pine-dark: #153528;
+        --pine-ink: #f6f6ef;
+        --pine-soft: #e6eee9;
+        --link: #164980;
+        --good-bg: #e4f2e8;
+        --good-fg: #185432;
+        --good-bar: #2d7a4f;
+        --fair-bg: #fbf2d4;
+        --fair-fg: #6b4e00;
+        --fair-bar: #c99714;
+        --bad-bg: #fce6d6;
+        --bad-fg: #873700;
+        --bad-bar: #cf5e17;
+        --avoid-bg: #f9dedc;
+        --avoid-fg: #871c16;
+        --avoid-bar: #a82820;
+        --closed-bg: #871c16;
+        --closed-fg: #ffffff;
+        --snow: #4b7ea8;
+        --svg-bg: #ffffff;
+        --svg-map-bg: #e9ece8;
+        --svg-land: #f3f2ea;
+        --svg-border: #b9bbb0;
+        --svg-water: #cadbe3;
+        --svg-water-stroke: #9eb8c5;
+        --svg-river: #b9cfda;
+        --svg-ridge: #dce0d5;
+        --svg-night: #dce2ea;
+        --svg-day-bar: #e9c96b;
+        --svg-night-bar: #2e3e4e;
+        --svg-grid: #ecece6;
+        --svg-elev: #ded8c8;
+        --svg-elev-stroke: #978f7c;
+        --svg-ink: #1b1c19;
+        --svg-muted: #6f7167;
+        --svg-line: #1e4a38;
+        --svg-halo: #ffffff;
+        --svg-map-halo: #f3f2ea;
+        --mono: Menlo, Consolas, "Courier New", monospace;
+        --sans: Arial, Helvetica, sans-serif;
+      }
+
+      html[data-theme="dark"] {
+        --bg: #111311;
+        --sheet: #181b18;
+        --card: #1f231f;
+        --soft: #262b26;
+        --bar: #2c322c;
+        --ink: #e7e9e2;
+        --muted: #9fa498;
+        --rule: #343a34;
+        --rule-strong: #4e564e;
+        --pine: #245742;
+        --pine-dark: #193f2f;
+        --pine-ink: #f1f3ec;
+        --pine-soft: #1f332a;
+        --link: #7cb6ec;
+        --good-bg: #193224;
+        --good-fg: #7dd3a2;
+        --good-bar: #3d9964;
+        --fair-bg: #352b12;
+        --fair-fg: #e7c25c;
+        --fair-bar: #d4a62a;
+        --bad-bg: #3a2315;
+        --bad-fg: #f09d67;
+        --bad-bar: #dc7230;
+        --avoid-bg: #3a1a18;
+        --avoid-fg: #f28b84;
+        --avoid-bar: #c9463e;
+        --closed-bg: #a82820;
+        --closed-fg: #ffffff;
+        --snow: #6ea4d1;
+        --svg-bg: #1f231f;
+        --svg-map-bg: #151917;
+        --svg-land: #232824;
+        --svg-border: #485148;
+        --svg-water: #1c2e38;
+        --svg-water-stroke: #335060;
+        --svg-river: #2d4c5c;
+        --svg-ridge: #2c332c;
+        --svg-night: #121a24;
+        --svg-day-bar: #c9a84a;
+        --svg-night-bar: #223244;
+        --svg-grid: #2d322d;
+        --svg-elev: #302d25;
+        --svg-elev-stroke: #6b6454;
+        --svg-ink: #e7e9e2;
+        --svg-muted: #979c90;
+        --svg-line: #5fb886;
+        --svg-halo: #1f231f;
+        --svg-map-halo: #232824;
+      }
+
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 13px/1.4 var(--sans);
+      }
+
+      a { color: var(--link); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      code { font: 11.5px var(--mono); background: var(--soft); padding: 0 3px; }
+
+      /* Full-width WSDOT-style top bar */
+      header.topbar {
+        background: var(--pine);
+        color: var(--pine-ink);
+        border-bottom: 2px solid var(--pine-dark);
+      }
+      .topbar-inner {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 6px 12px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 12px;
+      }
+      .brand { font-weight: 700; font-size: 15px; }
+      .brand-sub { font-size: 12px; opacity: 0.9; margin-left: 8px; }
+      .top-links { font-size: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+      .top-links button.linkbtn,
+      .top-links a { color: var(--pine-ink); text-decoration: none; opacity: 0.92; }
+      .top-links button.linkbtn:hover,
+      .top-links a:hover { text-decoration: underline; }
+
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        background: var(--sheet);
+        min-height: calc(100vh - 34px);
+      }
+
+      main { padding: 10px 12px 24px; overflow-x: clip; }
+
+      /* Route & departure form */
+      .trip-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px 6px;
+        margin-bottom: 5px;
+      }
+      .trip-route {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex: 1 1 260px;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .trip-route input.city-input {
+        flex: 1 1 0;
+        width: 0;
+        min-width: 0;
+        padding: 3px 5px;
+      }
+      .trip-when {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+
+      input, select, button {
+        font: 12.5px/1.25 var(--sans);
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--rule-strong);
+        padding: 3px 5px;
+        border-radius: 0;
+      }
+      button { background: var(--soft); cursor: pointer; }
+      input[type="number"] { font-family: var(--mono); width: 62px; }
+      input[type="password"], input.mono-input { font-family: var(--mono); }
+
+      button.iconbtn {
+        padding: 3px 7px;
+        font: 700 13px/1.15 var(--sans);
+      }
+
+      button.primary {
+        background: var(--pine);
+        color: var(--pine-ink);
+        border-color: var(--pine-dark);
+        font-weight: 700;
+        padding: 3px 12px;
+      }
+      button.primary:disabled { opacity: 0.6; cursor: wait; }
+
+      button.linkbtn {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--link);
+        text-decoration: none;
+        font: inherit;
+      }
+      button.linkbtn:hover { text-decoration: underline; }
+      button.linkbtn.active {
+        font-weight: 700;
+        color: var(--ink);
+        text-decoration: underline;
+      }
+
+      /* Inline text options (replaces boxed pills) */
+      button.pill {
+        background: none;
+        border: 0;
+        padding: 0 1px;
+        color: var(--link);
+        text-decoration: none;
+        font: 12px/1.2 var(--sans);
+      }
+      button.pill:hover { text-decoration: underline; }
+      button.pill.active {
+        font-weight: 700;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .sep { color: var(--rule-strong); margin: 0 2px; }
+
+      /* Quiet 1-line settings summary */
+      .meta-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 3px 12px;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .sources { font: 11px var(--mono); display: inline-flex; flex-wrap: wrap; gap: 6px; }
+      .src-ok { color: var(--good-fg); }
+      .src-warn { color: var(--fair-fg); }
+      .src-err { color: var(--avoid-fg); }
+
+      /* Collapsible drawers (settings / lookup / keys) */
+      .drawer {
+        background: var(--soft);
+        border: 1px solid var(--rule);
+        padding: 8px 10px;
+        margin-bottom: 10px;
+        font-size: 12px;
+      }
+      .drawer .panel-title { font-size: 13px; margin-top: 0; }
+
+      .ctrl-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+      }
+      .field { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+      .field label { color: var(--muted); font-size: 12px; }
+
+      /* Plain underline tab strip */
+      nav.tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 18px;
+        border-bottom: 1px solid var(--rule-strong);
+        margin: 8px 0 10px;
+      }
+      nav.tabs button.tab {
+        background: none;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        color: var(--link);
+        padding: 4px 0 5px;
+        margin-bottom: -1px;
+        font: 13px/1.2 var(--sans);
+        text-decoration: none;
+      }
+      nav.tabs button.tab:hover { text-decoration: underline; }
+      nav.tabs button.tab.active {
+        color: var(--ink);
+        font-weight: 700;
+        text-decoration: none;
+        border-bottom-color: var(--pine);
+      }
+
+      /* Single flat 4-column summary strip (not floating cards) */
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        background: var(--soft);
+        border-top: 1px solid var(--rule-strong);
+        border-bottom: 1px solid var(--rule-strong);
+        margin-bottom: 10px;
+      }
+      .kpi {
+        padding: 6px 10px;
+        border-right: 1px solid var(--rule);
+      }
+      .kpi:last-child { border-right: 0; }
+      .kpi-label { font-size: 11px; color: var(--muted); }
+      .kpi-val {
+        font: 700 15.5px/1.25 var(--sans);
+        margin: 1px 0;
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+      /* Layouts */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+        gap: 16px;
+        margin-top: 12px;
+        align-items: start;
+      }
+      .grid-charts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 12px;
+        align-items: start;
+      }
+
+      /* Flat sections (no nested boxes) */
+      .panel {
+        margin-top: 16px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+      .panel.tight { margin-top: 0; }
+
+      .panel-title {
+        font: 700 14px/1.3 var(--sans);
+        color: var(--ink);
+        border-bottom: 1px solid var(--rule-strong);
+        padding-bottom: 2px;
+        margin: 0 0 6px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4px 10px;
+      }
+      .panel-tools {
+        font: 400 12px/1.2 var(--sans);
+        color: var(--muted);
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: baseline;
+      }
+
+      /* Joined 3-day selector strip (Explore tab) */
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--rule-strong);
+        border-bottom: 1px solid var(--rule-strong);
+        background: var(--soft);
+        margin-bottom: 8px;
+      }
+      .day-card {
+        background: transparent;
+        border: 0;
+        border-right: 1px solid var(--rule);
+        padding: 6px 10px;
+        text-align: left;
+      }
+      .day-card:last-child { border-right: 0; }
+      .grid-3.grid-compact .day-card {
+        padding: 5px 7px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .grid-3.grid-compact .day-card-name { font-size: 11.5px; }
+      .grid-3.grid-compact .day-card-meta { font-size: 10.5px; }
+      .grid-3.grid-compact .tag { font-size: 9.5px; padding: 1px 3px; }
+      .day-card.active {
+        background: var(--pine-soft);
+        box-shadow: inset 0 -3px 0 var(--pine);
+      }
+      .day-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 2px; }
+      .day-card-name { font-weight: 700; font-size: 12.5px; color: var(--ink); }
+      .day-card-meta { font-size: 11.5px; color: var(--muted); }
+
+      /* Quick depart / filter row */
+      .quick-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 12px;
+        margin-bottom: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Inline SVG map & charts */
+      .svg-box svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--rule);
+      }
+      .svg-bar { cursor: pointer; }
+      .chart-readout {
+        margin-top: 8px;
+        padding: 5px 8px;
+        background: var(--soft);
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        font-size: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 6px;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .swatch { display: inline-block; width: 8px; height: 8px; margin-right: 3px; vertical-align: middle; }
+      .tank-bar {
+        display: flex;
+        height: 9px;
+        border: 1px solid var(--rule-strong);
+        background: var(--soft);
+        margin-top: 5px;
+      }
+      .tank-used { background: var(--pine); }
+      .tank-used.ev { background: var(--snow); }
+      .tank-res { background: var(--good-bg); }
+
+      /* Detour banner */
+      .detour-banner {
+        border: 1px solid var(--rule-strong);
+        background: var(--soft);
+        padding: 7px 10px;
+        margin-bottom: 10px;
+        font-size: 12.5px;
+      }
+      .detour-banner .panel-title { font-size: 13px; }
+      .detour-banner.urgent {
+        border-color: var(--avoid-bar);
+        background: var(--avoid-bg);
+      }
+
+      /* Flat inline status labels */
+      .tag {
+        display: inline-block;
+        font: 700 11px/1.25 var(--sans);
+        padding: 1px 4px;
+        white-space: nowrap;
+      }
+      .tag-GOOD { background: var(--good-bg); color: var(--good-fg); }
+      .tag-FAIR { background: var(--fair-bg); color: var(--fair-fg); }
+      .tag-BAD { background: var(--bad-bg); color: var(--bad-fg); }
+      .tag-AVOID { background: var(--avoid-bg); color: var(--avoid-fg); }
+      .tag-CLOSED { background: var(--closed-bg); color: var(--closed-fg); }
+      .tag-blast { background: #871c16; color: #ffffff; }
+      .tag-dim { background: var(--bar); color: var(--muted); font-weight: 700; }
+
+      dl.kv {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 3px 8px;
+        font-size: 12.5px;
+      }
+      dl.kv dt { color: var(--muted); }
+      dl.kv dd { margin: 0; }
+
+      ul.alerts { list-style: none; margin: 0; padding: 0; font-size: 12.5px; }
+      ul.alerts li { padding: 5px 0; border-bottom: 1px solid var(--rule); }
+      ul.alerts li:last-child { border-bottom: 0; }
+      .alert-head { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; margin-bottom: 1px; }
+
+      .cams { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 6px; margin-top: 8px; }
+      .cams figure { margin: 0; border: 1px solid var(--rule); background: var(--soft); padding: 3px; }
+      .cams img { display: block; width: 100%; height: auto; background: #ddd; }
+      .cams figcaption { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+      /* Plain HTML-style tables */
+      h3.subhead {
+        font: 700 14px/1.3 var(--sans);
+        color: var(--ink);
+        margin: 16px 0 6px;
+        padding-bottom: 2px;
+        border-bottom: 1px solid var(--rule-strong);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4px 10px;
+      }
+
+      .table-wrap { overflow-x: auto; border: 1px solid var(--rule); background: var(--card); }
+      table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+      th, td { text-align: left; padding: 4px 7px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+      th {
+        background: var(--bar);
+        font: 700 12px/1.25 var(--sans);
+        color: var(--ink);
+        white-space: nowrap;
+        border-bottom: 1px solid var(--rule-strong);
+      }
+      tr:last-child td { border-bottom: 0; }
+      tbody tr.data-row:nth-child(even) { background: var(--soft); }
+      tbody tr.data-row { cursor: pointer; }
+      tbody tr.row-past { opacity: 0.48; }
+      tbody tr.row-now { background: var(--pine-soft); }
+      tbody tr.row-selected td:first-child { text-decoration: underline; }
+      tbody tr.row-best td:first-child { border-left: 3px solid var(--good-fg); }
+      tr.day-sep td { background: var(--bar); font-weight: 700; font-size: 12px; padding: 4px 7px; cursor: default; }
+      tr.detail-row td { background: var(--soft); padding: 6px 10px; font-size: 12px; border-bottom: 1px solid var(--rule-strong); }
+
+      .crit-banner {
+        border: 1px solid var(--avoid-bar);
+        background: var(--avoid-bg);
+        color: var(--avoid-fg);
+        padding: 6px 10px;
+        margin-bottom: 8px;
+        font-size: 12.5px;
+      }
+
+      .callouts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .callout {
+        font-size: 12px;
+        padding: 3px 8px;
+        border: 1px solid var(--rule);
+        background: var(--soft);
+        color: var(--ink);
+      }
+      .callout-warn { border-color: var(--fair-bar); background: var(--fair-bg); color: var(--fair-fg); }
+      .callout-bad { border-color: var(--bad-bar); background: var(--bad-bg); color: var(--bad-fg); }
+      .callout-avoid { border-color: var(--avoid-bar); background: var(--avoid-bg); color: var(--avoid-fg); }
+
+      .num { font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
+      .r { text-align: right; }
+      .muted { color: var(--muted); }
+      .hint { color: var(--muted); font-size: 12px; }
+      .wp-table { margin-top: 5px; font-size: 12px; }
+      .wp-table th, .wp-table td { padding: 2px 6px; }
+
+      .keys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 12px; margin-bottom: 6px; }
+      .keys-grid label { display: block; font-size: 12px; margin-bottom: 2px; }
+      .keys-grid input { width: 100%; }
+
+      .lookup-results { max-height: 170px; overflow-y: auto; border: 1px solid var(--rule); margin-top: 6px; background: var(--card); }
+      .lookup-results tr { cursor: pointer; }
+
+      details.fold { margin-top: 16px; }
+      details.fold > summary {
+        cursor: pointer;
+        font: 700 14px/1.3 var(--sans);
+        color: var(--ink);
+        border-bottom: 1px solid var(--rule-strong);
+        padding-bottom: 2px;
+      }
+      details.fold > .fold-body { margin-top: 7px; }
+
+      .nws-item details summary { cursor: pointer; }
+      .nws-item pre {
+        white-space: pre-wrap;
+        font: 11.5px/1.4 var(--mono);
+        background: var(--soft);
+        padding: 6px 8px;
+        border: 1px solid var(--rule);
+        margin: 4px 0 0;
+        max-height: 280px;
+        overflow: auto;
+      }
+
+      footer {
+        border-top: 1px solid var(--rule);
+        padding: 8px 12px 18px;
+        font-size: 11.5px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px 12px;
+      }
+
+      @media (max-width: 760px) {
+        main { padding: 8px 10px 18px; }
+        .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .kpi:nth-child(2) { border-right: 0; }
+        .kpi:nth-child(1), .kpi:nth-child(2) { border-bottom: 1px solid var(--rule); }
+        .grid-2, .grid-charts { grid-template-columns: 1fr; gap: 14px; }
+        .grid-3 { grid-template-columns: 1fr !important; }
+        .grid-3.grid-compact { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        .day-card { border-right: 0; border-bottom: 1px solid var(--rule); }
+        .day-card:last-child { border-bottom: 0; }
+        nav.tabs { gap: 0 12px; }
+        nav.tabs button.tab { font-size: 12.5px; }
+        .hide-sm { display: none; }
+        .brand-sub { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <span class="brand">go-spokane</span>
+          <span class="brand-sub" id="route-header">SEA -&gt; GEG · I-90 · ~280 mi</span>
+        </div>
+        <div class="top-links">
+          <span id="clock-pt" class="num">--:-- PT</span>
+          <button type="button" class="linkbtn" id="toggle-theme">[auto: light]</button>
+          <button type="button" class="linkbtn" id="toggle-keys">[api keys]</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <main>
+        <datalist id="cities-list"></datalist>
+
+        <form class="trip-bar" id="controls-form">
+          <div class="trip-route">
+            <input id="origin-input" class="city-input" type="text" list="cities-list" value="Seattle, WA" aria-label="Origin city" autocomplete="off" />
+            <button type="button" class="iconbtn" id="swap-btn" title="Reverse origin and destination">&harr;</button>
+            <input id="dest-input" class="city-input" type="text" list="cities-list" value="Spokane, WA" aria-label="Destination city" autocomplete="off" />
+          </div>
+          <div class="trip-when" id="when-wrap">
+            <select id="when-mode" aria-label="Departure or arrival mode">
+              <option value="depart">leave:</option>
+              <option value="arrive">arrive by:</option>
+            </select>
+            <select id="depart-select" aria-label="Trip time"></select>
+          </div>
+          <button type="submit" class="primary" id="go-btn">go</button>
+        </form>
+
+        <div class="meta-strip">
+          <div>
+            <span id="settings-summary">via I-90 · 4Runner '20-'24 (18 mpg) · $4.06/gal · 1 rider · one-way</span>
+            &nbsp;<button type="button" class="linkbtn" id="toggle-settings">[edit]</button>
+            &nbsp;<button type="button" class="linkbtn" id="toggle-detours">[detours]</button>
+          </div>
+          <div>
+            <span id="updated-at" title="Live browser fetch: WSDOT pass/alerts/cams, NWS, Open-Meteo, NWAC, Amtrak. Reload or click go anytime for fresh data. Hourly GitHub Actions cache (live.json): TomTom I-90 traffic, EIA weekly gas, WSDOT segment travel times.">loading…</span>
+            <button type="button" class="linkbtn" id="toggle-fresh" title="How freshness works">[?]</button>
+            &nbsp;<span class="sources" id="source-pills"></span>
+          </div>
+        </div>
+
+        <section class="drawer" id="fresh-panel" hidden>
+          <strong>Refresh cadence:</strong> Reloading the page or clicking <strong>go</strong> immediately fetches fresh live data in your browser from WSDOT (pass, alerts, cams), NWS, Open-Meteo, Air Quality, NWAC, and Amtrak. Because API keys stay hidden in GitHub Secrets, <code>live.json</code> (TomTom I-90 traffic, WSDOT segment travel times, and EIA weekly gas) is refreshed <strong>hourly</strong> by GitHub Actions — its timestamp is shown after <code>cache</code>.
+        </section>
+
+        <!-- Critical warnings banner (ONLY shown when a severe/blocking issue exists) -->
+        <section class="crit-banner" id="critical-banner" hidden></section>
+
+        <!-- Collapsible trip/vehicle settings drawer -->
+        <section class="drawer" id="settings-panel" hidden>
+          <div class="ctrl-row">
+            <span class="field" id="corridor-wrap">
+              <label for="corridor-select">via:</label>
+              <select id="corridor-select">
+                <option value="i90">I-90 (Snoqualmie Pass)</option>
+                <option value="us2">US-2 (Stevens Pass)</option>
+                <option value="i84">I-84 / US-395 (Gorge)</option>
+              </select>
+            </span>
+            <span class="field">
+              <label for="trip-mode">trip:</label>
+              <select id="trip-mode">
+                <option value="1">one-way</option>
+                <option value="2">round-trip</option>
+              </select>
+            </span>
+            <span class="field">
+              <label for="vehicle-select">car:</label>
+              <select id="vehicle-select"></select>
+              <button type="button" class="linkbtn" id="toggle-lookup">[lookup/custom]</button>
+            </span>
+            <span class="field">
+              <label for="mpg-input" id="eff-label">mpg:</label>
+              <input id="mpg-input" type="number" min="1" max="150" step="0.1" />
+            </span>
+            <span class="field">
+              <label for="gas-source" id="rate-label">gas:</label>
+              <select id="gas-source">
+                <option value="wa">WA avg</option>
+                <option value="seattle">Seattle</option>
+                <option value="custom">custom</option>
+              </select>
+              <input id="gas-input" type="number" min="0.05" max="15" step="0.01" aria-label="Fuel or electricity rate" />
+              <span class="muted" id="rate-unit">$/gal</span>
+            </span>
+            <span class="field">
+              <label for="riders-input">riders:</label>
+              <input id="riders-input" type="number" min="1" max="8" step="1" value="1" style="width: 44px" />
+            </span>
+            <button type="button" class="linkbtn" id="close-settings">[done]</button>
+          </div>
+        </section>
+
+        <!-- Collapsible vehicle lookup / custom numbers drawer -->
+        <section class="drawer" id="lookup-panel" hidden>
+          <div class="panel-title">
+            <span>Vehicle MPG lookup &amp; custom numbers</span>
+            <span class="panel-tools"><button type="button" class="linkbtn" id="close-lookup">[close]</button></span>
+          </div>
+          <div class="ctrl-row" style="margin-bottom: 6px">
+            <span class="field">
+              <label for="veh-search">search:</label>
+              <input id="veh-search" type="text" placeholder="e.g. 2022 4Runner, Outback, Civic" style="width: 220px" />
+            </span>
+            <span class="hint" id="veh-catalog-status"></span>
+          </div>
+          <div class="lookup-results" id="veh-results" hidden></div>
+          <div class="ctrl-row" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule)">
+            <strong>Custom:</strong>
+            <span class="field">
+              <label for="custom-fuel">type:</label>
+              <select id="custom-fuel"><option value="gas">Gas</option><option value="ev">EV</option></select>
+            </span>
+            <span class="field"><label for="custom-name">label:</label><input id="custom-name" type="text" placeholder="My car" style="width: 105px" /></span>
+            <span class="field"><label for="custom-mpg" id="custom-eff-label">mpg:</label><input id="custom-mpg" type="number" min="1" max="150" step="0.1" value="18" /></span>
+            <span class="field"><label for="custom-tank" id="custom-cap-label">tank:</label><input id="custom-tank" type="number" min="5" max="200" step="0.5" value="23" /></span>
+            <span class="field">
+              <label for="custom-drive">drive:</label>
+              <select id="custom-drive">
+                <option value="4WD">4WD</option><option value="AWD">AWD</option><option value="FWD">FWD</option><option value="RWD">RWD</option>
+              </select>
+            </span>
+            <button type="button" id="apply-custom-veh">apply</button>
+          </div>
+          <div class="ctrl-row" style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule)">
+            <strong>Live EPA REST:</strong>
+            <select id="epa-year" aria-label="EPA year"><option value="">year</option></select>
+            <select id="epa-make" aria-label="EPA make"><option value="">make</option></select>
+            <select id="epa-model" aria-label="EPA model"><option value="">model</option></select>
+            <select id="epa-opt" aria-label="EPA trim"><option value="">trim</option></select>
+            <button type="button" id="epa-load">load years</button>
+          </div>
+          <div class="hint" id="epa-status" style="margin-top: 4px">
+            Needs a CORS proxy in <code>[api keys]</code> (<code>fueleconomy.gov</code> omits CORS headers), or run <code>npm run fetch:vehicles</code> locally to generate <code>vehicles.json</code>.
+          </div>
+        </section>
+
+        <!-- Collapsible optional API keys drawer -->
+        <section class="drawer" id="keys-panel" hidden>
+          <div class="panel-title">
+            <span>Optional browser API keys (saved only in localStorage)</span>
+            <span class="panel-tools"><button type="button" class="linkbtn" id="close-keys">[close]</button></span>
+          </div>
+          <div class="keys-grid">
+            <div>
+              <label for="key-tomtom">TomTom Routing key (only needed for live custom routes; I-90 uses hourly <code>live.json</code> cache)</label>
+              <input id="key-tomtom" type="password" placeholder="leave blank to use cache/model" autocomplete="off" />
+            </div>
+            <div>
+              <label for="key-eia">EIA Open Data key (optional; <code>live.json</code> already caches weekly WA/SEA gas)</label>
+              <input id="key-eia" type="password" placeholder="leave blank" autocomplete="off" />
+            </div>
+            <div>
+              <label for="key-epa-proxy">EPA CORS proxy prefix (optional, for live <code>fueleconomy.gov</code> dropdowns)</label>
+              <input id="key-epa-proxy" class="mono-input" type="text" placeholder="https://your-worker.workers.dev/?url=" autocomplete="off" />
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <button type="button" id="save-keys">save &amp; refresh</button>
+            <button type="button" class="linkbtn" id="clear-keys">[clear]</button>
+            <span class="hint">For GitHub Pages automation, add <code>WSDOT_ACCESS_CODE</code>, <code>EIA_API_KEY</code>, and <code>TOMTOM_API_KEY</code> in Repo Secrets (see README).</span>
+          </div>
+        </section>
+
+        <!-- Alternate detour comparison (auto-shown if active corridor CLOSED/AVOID) -->
+        <section class="detour-banner" id="detour-box" hidden></section>
+
+        <!-- Navigation tabs -->
+        <nav class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="plan" role="tab" aria-selected="true">Trip view</button>
+          <button type="button" class="tab" data-tab="explore" role="tab" aria-selected="false">Explore</button>
+          <button type="button" class="tab" data-tab="details" role="tab" aria-selected="false">Details</button>
+          <button type="button" class="tab" data-tab="history" role="tab" aria-selected="false">Historical</button>
+        </nav>
+
+        <!-- TAB 1: PLAN A SPECIFIC DEPARTURE -->
+        <section class="tab-pane" id="tab-plan">
+          <div class="quick-row">
+            <span id="quick-pills">
+              jump:
+              <button type="button" class="pill" data-quick="now">now</button><span class="sep">|</span>
+              <button type="button" class="pill" data-quick="+2">+2h</button><span class="sep">|</span>
+              <button type="button" class="pill" data-quick="tmrw8">tmrw 8a</button><span class="sep">|</span>
+              <button type="button" class="pill" data-quick="tmrw12">tmrw 12p</button><span class="sep">|</span>
+              <button type="button" class="pill" data-quick="best">best</button>
+            </span>
+            <span>
+              <button type="button" class="linkbtn" id="copy-summary">[copy]</button>
+              &nbsp;<a id="link-gmaps" href="#" target="_blank" rel="noopener">[Google Maps]</a>
+              &nbsp;<a id="link-amaps" href="#" target="_blank" rel="noopener">[Apple Maps]</a>
+            </span>
+          </div>
+
+          <div class="kpis" id="kpi-grid">
+            <div class="kpi"><div class="kpi-label">status</div><div class="kpi-val">—</div><div class="kpi-sub">loading…</div></div>
+            <div class="kpi"><div class="kpi-label">drive time</div><div class="kpi-val">—</div><div class="kpi-sub"></div></div>
+            <div class="kpi"><div class="kpi-label">est. gas</div><div class="kpi-val">—</div><div class="kpi-sub"></div></div>
+            <div class="kpi"><div class="kpi-label">pass</div><div class="kpi-val">—</div><div class="kpi-sub"></div></div>
+          </div>
+
+          <div class="callouts" id="callouts-box" hidden></div>
+
+          <div class="grid-2">
+            <div class="panel tight">
+              <div class="panel-title">
+                <span>Corridor map (at your ETA)</span>
+                <span class="panel-tools">
+                  <button type="button" class="linkbtn active" data-mlayer="alerts">alerts</button>
+                  <button type="button" class="linkbtn" data-mlayer="gas">gas</button>
+                  <button type="button" class="linkbtn" data-mlayer="rest">rest</button>
+                </span>
+              </div>
+              <div class="svg-box" id="map-svg"></div>
+              <div class="legend" id="map-note"></div>
+            </div>
+
+            <div class="panel tight">
+              <div class="panel-title">
+                <span id="pass-title">Snoqualmie Pass · 3,022 ft</span>
+                <span class="panel-tools">
+                  <a id="pass-ext-link" href="https://wsdot.com/travel/real-time/mountainpasses/snoqualmie" target="_blank" rel="noopener">WSDOT</a>
+                  <button type="button" class="linkbtn" id="toggle-cams">[cams]</button>
+                  <button type="button" class="linkbtn" id="toggle-cam-auto" hidden>[auto 5m: off]</button>
+                </span>
+              </div>
+              <div id="pass-box" class="muted">fetching WSDOT &amp; NWAC…</div>
+              <div id="pass-extra" style="margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--rule); font-size: 12px"></div>
+              <div id="cams-box" class="cams" hidden></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <span id="alerts-title">Active alerts &amp; NWS</span>
+              <span id="alert-counts" class="num panel-tools"></span>
+            </div>
+            <div id="alerts-box" class="muted">fetching WSDOT &amp; NWS…</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <span id="plan-wp-title">Waypoints along your drive</span>
+              <span class="panel-tools num" id="plan-delay-line"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Waypoint</th><th>ETA</th><th class="r">Temp</th><th>Sky</th><th class="r">Snow / precip</th><th class="r hide-sm">Gusts</th><th class="r hide-sm">Vis</th><th class="hide-sm">Light</th></tr>
+                </thead>
+                <tbody id="plan-wp-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel" id="trip-cost-card"></div>
+
+          <div class="grid-charts">
+            <div class="panel tight">
+              <div class="panel-title">
+                <span>Weather, elevation &amp; daylight</span>
+                <span class="panel-tools">along your drive</span>
+              </div>
+              <div class="svg-box" id="trip-profile-svg"></div>
+              <div class="legend">
+                <span><i class="swatch" style="background:var(--svg-day-bar)"></i>day</span>
+                <span><i class="swatch" style="background:var(--svg-night-bar)"></i>dark</span>
+                <span><i class="swatch" style="background:var(--svg-line);height:2px"></i>temp (&deg;F)</span>
+                <span><i class="swatch" style="background:var(--snow)"></i>snow</span>
+                <span><i class="swatch" style="background:var(--svg-elev);border:1px solid var(--svg-elev-stroke)"></i>elev</span>
+              </div>
+              <div class="hint" id="daylight-line" style="margin-top: 3px"></div>
+            </div>
+            <div class="panel tight">
+              <div class="panel-title">
+                <span>Leg pace &amp; time</span>
+                <span class="panel-tools">bar length = drive time</span>
+              </div>
+              <div class="svg-box" id="trip-legs-svg"></div>
+              <div class="legend">
+                <span><i class="swatch" style="background:#2d7a4f"></i>&ge;55 mph</span>
+                <span><i class="swatch" style="background:#c99714"></i>42–54</span>
+                <span><i class="swatch" style="background:#cf5e17"></i>&lt;42</span>
+                <span>(matches map colors)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <span>Nearby departure windows</span>
+              <span class="panel-tools"><button type="button" class="linkbtn" id="jump-explore">full outlook (up to 10d) &rarr;</button></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Depart</th><th>Arrive</th><th class="r">Dur</th><th>Status</th><th class="r">Risk</th><th>Pass @ ETA</th><th class="hide-sm">Traffic</th><th class="r">Cost</th></tr>
+                </thead>
+                <tbody id="nearby-body"></tbody>
+              </table>
+            </div>
+            <div class="hint" style="margin-top: 3px">Click any row to shift departure time.</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <span>Drive vs. fly vs. Amtrak</span>
+              <span class="panel-tools">
+                <button type="button" class="linkbtn" id="toggle-wear-plan">[+wear $0.25/mi]</button>
+                <span id="plan-compare-note"></span>
+                <button type="button" class="linkbtn" id="jump-details">[fuel &amp; model &rarr;]</button>
+              </span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Mode</th><th class="r">Door-to-door</th><th class="hide-sm">Timing</th><th class="r">Est. total</th><th class="r hide-sm">Range</th><th>Schedule / status</th><th class="hide-sm">Notes</th></tr>
+                </thead>
+                <tbody id="plan-compare-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: EXPLORE NEXT 3 DAYS -->
+        <section class="tab-pane" id="tab-explore" hidden>
+          <div class="quick-row">
+            <span>
+              view:
+              <button type="button" class="pill" data-eview="both">both</button><span class="sep">|</span>
+              <button type="button" class="pill" data-eview="plots">plots</button><span class="sep">|</span>
+              <button type="button" class="pill" data-eview="table">table</button>
+              &nbsp;&nbsp;window:
+              <button type="button" class="pill" data-days="1">1d</button><span class="sep">|</span>
+              <button type="button" class="pill" data-days="2">2d</button><span class="sep">|</span>
+              <button type="button" class="pill active" data-days="3">3d</button><span class="sep">|</span>
+              <button type="button" class="pill" data-days="7">7d</button><span class="sep">|</span>
+              <button type="button" class="pill" data-days="10">10d</button>
+            </span>
+            <span class="hint">Click a day, bar, or row to inspect</span>
+          </div>
+
+          <div class="grid-3" id="day-cards"></div>
+          <div class="hint" id="explore-conf-note" hidden style="margin: -2px 0 8px"></div>
+
+          <div id="explore-plots-wrap">
+            <div class="grid-charts">
+              <div class="panel tight">
+                <div class="panel-title">
+                  <span id="risk-chart-title">Departure risk &amp; drive time (3d)</span>
+                  <span class="panel-tools">click a bar</span>
+                </div>
+                <div class="svg-box" id="risk-chart"></div>
+                <div class="legend">
+                  <span><i class="swatch" style="background:var(--good-bar)"></i>good</span>
+                  <span><i class="swatch" style="background:var(--fair-bar)"></i>fair</span>
+                  <span><i class="swatch" style="background:var(--bad-bar)"></i>bad</span>
+                  <span><i class="swatch" style="background:var(--avoid-bar)"></i>avoid</span>
+                  <span><i class="swatch" style="background:var(--svg-ink);height:2px"></i>duration</span>
+                  <span><i class="swatch" style="background:var(--svg-night)"></i>night</span>
+                </div>
+              </div>
+
+              <div class="panel tight">
+                <div class="panel-title">
+                  <span id="pass-chart-title">Pass temp &amp; snowfall</span>
+                  <span class="panel-tools">dashed = 32&deg;F</span>
+                </div>
+                <div class="svg-box" id="pass-chart"></div>
+                <div class="legend">
+                  <span><i class="swatch" style="background:var(--svg-line);height:2px"></i>temp (&deg;F)</span>
+                  <span><i class="swatch" style="background:var(--snow)"></i>snow (in/h)</span>
+                  <span><i class="swatch" style="background:var(--avoid-bar);height:2px"></i>32&deg;F</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-readout" id="chart-readout">
+              <span class="muted">Click any bar on either plot to inspect that departure hour.</span>
+            </div>
+          </div>
+
+          <div id="explore-table-wrap">
+            <h3 class="subhead">
+              <span>Hourly departure board (PT)</span>
+              <span class="panel-tools">
+                <button type="button" class="linkbtn" data-step="1">1h</button>
+                <button type="button" class="linkbtn active" data-step="2">2h</button>
+                <button type="button" class="linkbtn" data-step="3">3h</button>
+                <button type="button" class="linkbtn" data-step="6">6h</button>
+                <span>|</span>
+                <button type="button" class="linkbtn" id="toggle-past">show past</button>
+                <span>|</span>
+                export:
+                <button type="button" class="linkbtn" id="exp-csv">csv</button>
+                <button type="button" class="linkbtn" id="exp-tsv">tsv</button>
+                <button type="button" class="linkbtn" id="exp-json">json</button>
+              </span>
+            </h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Depart</th><th>Arrive</th><th class="r">Dur</th><th class="r hide-sm">Delay</th>
+                    <th>Status</th><th class="r">Risk</th><th id="th-pass">Pass @ ETA</th>
+                    <th class="hide-sm">Corridor</th><th class="hide-sm">Traffic</th><th class="r">Cost</th>
+                  </tr>
+                </thead>
+                <tbody id="hourly-body"></tbody>
+              </table>
+            </div>
+            <div class="hint" id="matrix-note" style="margin-top: 4px"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: DETAILS -->
+        <section class="tab-pane" id="tab-details" hidden>
+          <section class="panel tight" id="wsdot-tt-box" hidden></section>
+
+          <details class="fold" open>
+            <summary>Fuel prices (EIA weekly), corridor stops &amp; tank math</summary>
+            <div class="fold-body" id="fuel-detail"></div>
+          </details>
+
+          <details class="fold" open>
+            <summary>Typical weekly traffic pattern (modeled baseline)</summary>
+            <div class="fold-body" id="traffic-pattern-detail"></div>
+          </details>
+
+          <details class="fold" open>
+            <summary>Washington mountain passes (WSDOT live)</summary>
+            <div class="fold-body" id="all-passes-detail"></div>
+          </details>
+
+          <details class="fold">
+            <summary>Vehicle specs &amp; preset comparison (click any row to select)</summary>
+            <div class="fold-body" id="vehicle-detail"></div>
+          </details>
+
+          <details class="fold" open>
+            <summary>How delay minutes &amp; risk % are estimated (transparent heuristic)</summary>
+            <div class="fold-body">
+              <p class="hint" style="margin: 0 0 6px">
+                Every departure hour checks arrival-shifted weather at 6 waypoints along the active corridor (summits downscaled to actual elevation). Risk % (0–99) is a transparent heuristic, not a calibrated ML probability.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Factor</th><th>Delay adder</th><th>Risk pts</th><th>Source / notes</th></tr></thead>
+                  <tbody>
+                    <tr><td>Metro / ski traffic</td><td class="num">0 to +55m</td><td class="num">0 to +16</td><td>TomTom <code>departAt</code> (hourly <code>live.json</code> for I-90 or browser key); else direction-aware curve + WSDOT live delta</td></tr>
+                    <tr><td>Pass / Gorge snow</td><td class="num">+10 to +65m</td><td class="num">+16 to +55</td><td>Open-Meteo hourly snowfall at pass ETA</td></tr>
+                    <tr><td>Freezing rain / black ice</td><td class="num">+25 to +45m</td><td class="num">+30 to +50</td><td>WMO freezing codes or rain &le; 33&deg;F at pass</td></tr>
+                    <tr><td>WSDOT pass restrictions</td><td class="num">+5 to +47m</td><td class="num">+8 to +56</td><td>Active direction (EB/WB): traction, chains (AWD/4WD exempt vs. all), slush/snow/ice</td></tr>
+                    <tr><td>Visibility &amp; wind gusts</td><td class="num">+3 to +20m</td><td class="num">+6 to +25</td><td>Fog (&lt;1 / &lt;3 mi) and gusts (&ge;30 / &ge;45 mph)</td></tr>
+                    <tr><td>Darkness over pass</td><td class="num">0 or +5m</td><td class="num">+4 to +12</td><td>Higher weight when cold/wet/snowy</td></tr>
+                    <tr><td>Active alerts</td><td class="num">+5 to +40m</td><td class="num">+5 to +35</td><td>WSDOT incidents/blasting, NWS warnings/watches, NWAC backcountry danger</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="hint" style="margin: 6px 0 0">
+                <span class="tag tag-GOOD">GOOD</span> 0–22 &nbsp;
+                <span class="tag tag-FAIR">FAIR</span> 23–44 &nbsp;
+                <span class="tag tag-BAD">BAD</span> 45–69 &nbsp;
+                <span class="tag tag-AVOID">AVOID</span> 70–99 &nbsp;
+                <span class="tag tag-CLOSED">CLOSED</span> active closure.
+              </p>
+            </div>
+          </details>
+
+          <details class="fold">
+            <summary>Data sources &amp; refresh status</summary>
+            <div class="fold-body" id="sources-detail"></div>
+          </details>
+        </section>
+
+        <!-- TAB 4: HISTORICAL -->
+        <section class="tab-pane" id="tab-history" hidden>
+          <div class="panel tight">
+            <div class="panel-title">
+              <span>Logged snapshots (<code>data/log.tsv</code>)</span>
+              <span class="panel-tools">
+                <span>3&times;/day (am / mid / pm) · re-runs in a slot update in place</span>
+                <a href="data/log.tsv" download="go-spokane-log.tsv">[download log.tsv]</a>
+              </span>
+            </div>
+            <div id="history-detail"><span class="muted">loading <code>data/log.tsv</code>…</span></div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div>
+          sources:
+          <a href="https://wsdot.com/travel/real-time/" target="_blank" rel="noopener">WSDOT</a> ·
+          <a href="https://www.weather.gov/" target="_blank" rel="noopener">NWS</a> ·
+          <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> ·
+          <a href="https://nwac.us/" target="_blank" rel="noopener">NWAC</a> ·
+          <a href="https://amtraker.com/" target="_blank" rel="noopener">Amtraker</a> ·
+          <a href="https://www.eia.gov/petroleum/gasdiesel/" target="_blank" rel="noopener">EIA</a> ·
+          <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a>
+        </div>
+        <div>Not affiliated with WSDOT or Amtrak. Verify pass, chain, and closure rules before driving.</div>
+      </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
