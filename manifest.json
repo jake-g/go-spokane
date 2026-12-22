@@ -1,0 +1,16 @@
+{
+  "name": "go-spokane",
+  "short_name": "go-spokane",
+  "description": "Seattle <-> Spokane I-90 commute, pass, weather, and detour dashboard.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f6f6ef",
+  "theme_color": "#1e4a38",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231e4a38'/%3E%3Cpolygon points='10,48 28,18 46,48' fill='%23f4f5f0'/%3E%3Cpolygon points='30,48 44,26 56,48' fill='%23b7dcc3'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

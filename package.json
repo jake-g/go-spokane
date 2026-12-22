@@ -1,0 +1,23 @@
+{
+  "name": "go-spokane",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal static web app for Seattle <-> Spokane (and PNW) driving conditions, pass/avalanche status, hourly timing, fuel cost, and exports.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "serve": "python3 -m http.server ${PORT:-8000} --bind 127.0.0.1",
+    "open": "open index.html",
+    "lint": "node --check config.js && node --check app.js && node --check snapshot.js && node --check fetch-extras.js && node --check sw.js && node --check test.js",
+    "test": "node --test test.js",
+    "check": "npm run lint && npm test",
+    "snapshot": "node snapshot.js --out data/log.tsv",
+    "snapshot:csv": "node snapshot.js --out data/log.csv --format csv",
+    "fetch:extras": "node fetch-extras.js",
+    "fetch:vehicles": "node fetch-extras.js --vehicles",
+    "format": "npx --yes prettier --write \"README.md\" \"index.html\" \"config.js\" \"app.js\" \"snapshot.js\" \"fetch-extras.js\" \"sw.js\" \"test.js\" \"package.json\"",
+    "clean": "find . -maxdepth 3 \\( -name '.DS_Store' -o -name '*.log' \\) -delete"
+  }
+}
