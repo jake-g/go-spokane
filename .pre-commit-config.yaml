@@ -1,0 +1,20 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=2048"]
+
+  - repo: local
+    hooks:
+      - id: go-spokane-check
+        name: Run go-spokane syntax and unit tests
+        entry: npm run check
+        language: system
+        files: ^(index\.html|config\.js|app\.js|snapshot\.js|fetch-extras\.js|sw\.js|test\.js|package\.json)$
+        pass_filenames: false

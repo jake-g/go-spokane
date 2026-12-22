@@ -1,0 +1,43 @@
+name: Scheduled Snapshot
+
+on:
+  schedule:
+    # 3x/day: 6:00 AM, 12:00 PM, 6:00 PM PST (7a / 1p / 7p PDT)
+    - cron: "0 14,20,2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "snapshot"
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Upsert snapshot row in data/log.tsv
+        env:
+          TOMTOM_API_KEY: ${{ secrets.TOMTOM_API_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: npm run snapshot
+
+      - name: Commit updated data/log.tsv
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/log.tsv
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update commute snapshot"
+            git pull --rebase origin main
+            git push
+          fi

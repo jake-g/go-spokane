@@ -1,0 +1,10 @@
+scratch/
+data/*
+!data/log.tsv
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+node_modules/
+*.log
+.env
