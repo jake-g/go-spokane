@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-27T00:52:57.357Z",
+  "updatedAt": "2026-12-27T07:18:53.663Z",
   "wsdotTravelTimes": {
-    "fetchedAt": "2026-12-27T00:52:40.353Z",
+    "fetchedAt": "2026-12-27T07:18:38.205Z",
     "segments": [
       {
         "id": 5,
@@ -15,7 +15,7 @@
         "averageMin": 9,
         "deltaMin": 0,
         "distanceMi": 9.3,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 93,
@@ -29,7 +29,7 @@
         "averageMin": 11,
         "deltaMin": 0,
         "distanceMi": 10.6,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 8,
@@ -40,10 +40,10 @@
         "isHov": false,
         "isI90": true,
         "currentMin": 9,
-        "averageMin": 10,
-        "deltaMin": -1,
+        "averageMin": 9,
+        "deltaMin": 0,
         "distanceMi": 9.3,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 73,
@@ -54,10 +54,10 @@
         "isHov": false,
         "isI90": true,
         "currentMin": 15,
-        "averageMin": 16,
-        "deltaMin": -1,
+        "averageMin": 15,
+        "deltaMin": 0,
         "distanceMi": 15.6,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 83,
@@ -68,10 +68,10 @@
         "isHov": false,
         "isI90": true,
         "currentMin": 18,
-        "averageMin": 19,
-        "deltaMin": -1,
+        "averageMin": 18,
+        "deltaMin": 0,
         "distanceMi": 18.1,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 96,
@@ -81,11 +81,11 @@
         "direction": "EB",
         "isHov": false,
         "isI90": true,
-        "currentMin": 15,
-        "averageMin": 15,
+        "currentMin": 14,
+        "averageMin": 14,
         "deltaMin": 0,
         "distanceMi": 10.4,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 74,
@@ -99,7 +99,7 @@
         "averageMin": 18,
         "deltaMin": 0,
         "distanceMi": 15.7,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 84,
@@ -109,11 +109,11 @@
         "direction": "EB",
         "isHov": false,
         "isI90": true,
-        "currentMin": 22,
-        "averageMin": 22,
+        "currentMin": 21,
+        "averageMin": 21,
         "deltaMin": 0,
         "distanceMi": 17.4,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 294,
@@ -123,11 +123,11 @@
         "direction": "EB",
         "isHov": false,
         "isI90": true,
-        "currentMin": 24,
-        "averageMin": 25,
-        "deltaMin": -1,
+        "currentMin": 23,
+        "averageMin": 23,
+        "deltaMin": 0,
         "distanceMi": 20.6,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 59,
@@ -137,11 +137,11 @@
         "direction": "WB",
         "isHov": false,
         "isI90": true,
-        "currentMin": 21,
-        "averageMin": 22,
-        "deltaMin": -1,
+        "currentMin": 20,
+        "averageMin": 20,
+        "deltaMin": 0,
         "distanceMi": 20.8,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 6,
@@ -155,7 +155,7 @@
         "averageMin": 9,
         "deltaMin": 0,
         "distanceMi": 9.3,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 94,
@@ -169,7 +169,7 @@
         "averageMin": 11,
         "deltaMin": 0,
         "distanceMi": 10.6,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 7,
@@ -180,10 +180,10 @@
         "isHov": true,
         "isI90": true,
         "currentMin": 9,
-        "averageMin": 10,
-        "deltaMin": -1,
+        "averageMin": 9,
+        "deltaMin": 0,
         "distanceMi": 9.3,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 71,
@@ -197,7 +197,7 @@
         "averageMin": 15,
         "deltaMin": 0,
         "distanceMi": 15.6,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 81,
@@ -208,10 +208,10 @@
         "isHov": true,
         "isI90": true,
         "currentMin": 18,
-        "averageMin": 19,
-        "deltaMin": -1,
+        "averageMin": 18,
+        "deltaMin": 0,
         "distanceMi": 18.3,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 95,
@@ -222,10 +222,10 @@
         "isHov": true,
         "isI90": true,
         "currentMin": 14,
-        "averageMin": 15,
-        "deltaMin": -1,
+        "averageMin": 14,
+        "deltaMin": 0,
         "distanceMi": 10.4,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 72,
@@ -239,7 +239,7 @@
         "averageMin": 18,
         "deltaMin": 0,
         "distanceMi": 15,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       },
       {
         "id": 82,
@@ -249,27 +249,27 @@
         "direction": "EB",
         "isHov": true,
         "isI90": true,
-        "currentMin": 22,
-        "averageMin": 22,
+        "currentMin": 21,
+        "averageMin": 21,
         "deltaMin": 0,
         "distanceMi": 17.4,
-        "updatedAt": "2026-12-27T00:50:00.000Z"
+        "updatedAt": "2026-12-27T07:15:00.000Z"
       }
     ]
   },
   "wsdotPasses": {
-    "fetchedAt": "2026-12-27T00:52:40.681Z",
+    "fetchedAt": "2026-12-27T07:18:38.410Z",
     "passes": {
       "blewett pass us 97": {
         "name": "Blewett Pass US 97",
-        "tempF": 31,
-        "weather": "Overcast.",
-        "roadCondition": "Compact snow, slush, and ice.",
+        "tempF": 29,
+        "weather": "Cloudy skies",
+        "roadCondition": "Bare and wet with areas of compact snow, frost, and ice",
         "ebRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
         "wbRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
         "closed": false,
         "advisoryActive": true,
-        "updatedAt": "2026-12-26T20:19:31.517Z"
+        "updatedAt": "2026-12-27T06:58:21.030Z"
       },
       "cayuse pass sr 123": {
         "name": "Cayuse Pass SR 123",
@@ -306,36 +306,36 @@
       },
       "disautel pass sr 155": {
         "name": "Disautel Pass SR 155",
-        "tempF": 31,
-        "weather": "Foggy, with moderate snowfall.",
-        "roadCondition": "2\" new snowfall on roads.",
+        "tempF": 32,
+        "weather": "Overcast skies",
+        "roadCondition": "Compact snow, slush and ice",
         "ebRestriction": "No restrictions",
         "wbRestriction": "No restrictions",
         "closed": false,
         "advisoryActive": false,
-        "updatedAt": "2026-12-26T18:15:43.657Z"
+        "updatedAt": "2026-12-27T02:22:19.483Z"
       },
       "loup loup pass sr 20": {
         "name": "Loup Loup Pass SR 20",
-        "tempF": 28,
-        "weather": "Snowing hard.",
-        "roadCondition": "Compact snow and ice.",
+        "tempF": 23,
+        "weather": "Overcast skies.",
+        "roadCondition": "Compact snow and ice",
         "ebRestriction": "No restrictions",
         "wbRestriction": "No restrictions",
         "closed": false,
         "advisoryActive": false,
-        "updatedAt": "2026-12-26T19:19:19.377Z"
+        "updatedAt": "2026-12-27T04:43:41.373Z"
       },
       "manastash ridge i-82": {
         "name": "Manastash Ridge I-82",
-        "tempF": 31,
-        "weather": "Partly cloudy",
-        "roadCondition": "Bare and dry wet in places",
+        "tempF": 29,
+        "weather": "Overcast with areas of fog.",
+        "roadCondition": "Bare and wet",
         "ebRestriction": "No restrictions",
         "wbRestriction": "No restrictions",
         "closed": false,
         "advisoryActive": true,
-        "updatedAt": "2026-12-26T23:15:13.933Z"
+        "updatedAt": "2026-12-27T06:19:37.340Z"
       },
       "mt. baker hwy sr 542": {
         "name": "Mt. Baker Hwy SR 542",
@@ -361,7 +361,7 @@
       },
       "satus pass us 97": {
         "name": "Satus Pass US 97",
-        "tempF": 35,
+        "tempF": 33,
         "weather": "Cloudy",
         "roadCondition": "Bare & wet",
         "ebRestriction": "No restrictions",
@@ -384,24 +384,24 @@
       "snoqualmie pass i-90": {
         "name": "Snoqualmie Pass I-90",
         "tempF": 32,
-        "weather": "Overcast",
-        "roadCondition": "Bare and wet",
-        "ebRestriction": "No restrictions",
-        "wbRestriction": "No restrictions",
+        "weather": "Light snow",
+        "roadCondition": "Snow and slush on roadway",
+        "ebRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
+        "wbRestriction": "Chains required on all vehicles except all wheel drive, Oversize Vehicles Prohibited.",
         "closed": false,
         "advisoryActive": true,
-        "updatedAt": "2026-12-27T00:31:29.053Z"
+        "updatedAt": "2026-12-27T06:14:24.750Z"
       },
       "stevens pass us 2": {
         "name": "Stevens Pass US 2",
-        "tempF": 29,
-        "weather": "Snowing.",
-        "roadCondition": "Compact snow, slush, and ice.",
+        "tempF": 31,
+        "weather": "Snowing",
+        "roadCondition": "Compact snow and ice.",
         "ebRestriction": "Chains required on all vehicles except all wheel drive, Oversize Vehicles Prohibited.",
         "wbRestriction": "Chains required on all vehicles except all wheel drive, Oversize Vehicles Prohibited.",
         "closed": false,
         "advisoryActive": true,
-        "updatedAt": "2026-12-26T22:05:10.200Z"
+        "updatedAt": "2026-12-27T03:29:44.667Z"
       },
       "tiger mountain sr18": {
         "name": "Tiger Mountain SR18",
@@ -416,7 +416,7 @@
       },
       "wauconda pass sr 20": {
         "name": "Wauconda Pass SR 20",
-        "tempF": 29,
+        "tempF": 26,
         "weather": "Snowing.",
         "roadCondition": "3\" new on roadway, compact snow and ice.",
         "ebRestriction": "No restrictions",
@@ -427,14 +427,14 @@
       },
       "white pass  us 12": {
         "name": "White Pass  US 12",
-        "tempF": 28,
-        "weather": "Light snow",
-        "roadCondition": "Snow and slush on roadway, mostly bare and wet",
-        "ebRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
-        "wbRestriction": "Traction Tires Advised, Oversize Vehicles Prohibited.",
+        "tempF": 29,
+        "weather": "Snowing",
+        "roadCondition": "Compact snow and ice on roadway",
+        "ebRestriction": "Traction Tires Required, Chains required on Vehicles over 10,000 gross vehicle weight.  Oversize Vehicles Prohibited.",
+        "wbRestriction": "Traction Tires Required, Chains required on Vehicles over 10,000 gross vehicle weight.  Oversize Vehicles Prohibited.",
         "closed": false,
         "advisoryActive": true,
-        "updatedAt": "2026-12-26T19:25:00.583Z"
+        "updatedAt": "2026-12-27T04:22:15.687Z"
       }
     }
   },
@@ -449,24 +449,10 @@
     "fetchedAt": "2026-12-27T00:52:42.028Z"
   },
   "tomtom": {
-    "fetchedAt": "2026-12-27T00:52:42.028Z",
+    "fetchedAt": "2026-12-27T07:18:38.411Z",
     "i90_eb": {
-      "2026-12-26T17:00": {
-        "travelMin": 238,
-        "delayMin": 0,
-        "noTrafficMin": 236,
-        "distanceMiles": 280.89643979161696,
-        "interpolated": false
-      },
-      "2026-12-26T20:00": {
-        "travelMin": 236,
-        "delayMin": 0,
-        "noTrafficMin": 236,
-        "distanceMiles": 280.89643979161696,
-        "interpolated": false
-      },
       "2026-12-26T23:00": {
-        "travelMin": 236,
+        "travelMin": 237,
         "delayMin": 0,
         "noTrafficMin": 236,
         "distanceMiles": 280.89643979161696,
@@ -563,43 +549,29 @@
         "distanceMiles": 281.07104509663566,
         "interpolated": false
       },
-      "2026-12-28T16:00": {
+      "2026-12-28T17:00": {
         "travelMin": 246,
         "delayMin": 0,
         "noTrafficMin": 236,
         "distanceMiles": 280.89643979161696,
         "interpolated": false
       },
-      "2026-12-26T18:00": {
-        "travelMin": 237,
+      "2026-12-28T20:00": {
+        "travelMin": 238,
         "delayMin": 0,
         "noTrafficMin": 236,
         "distanceMiles": 280.89643979161696,
-        "interpolated": true
+        "interpolated": false
       },
-      "2026-12-26T19:00": {
-        "travelMin": 237,
-        "delayMin": 0,
-        "noTrafficMin": 236,
-        "distanceMiles": 280.89643979161696,
-        "interpolated": true
-      },
-      "2026-12-26T21:00": {
+      "2026-12-28T23:00": {
         "travelMin": 236,
         "delayMin": 0,
         "noTrafficMin": 236,
         "distanceMiles": 280.89643979161696,
-        "interpolated": true
-      },
-      "2026-12-26T22:00": {
-        "travelMin": 236,
-        "delayMin": 0,
-        "noTrafficMin": 236,
-        "distanceMiles": 280.89643979161696,
-        "interpolated": true
+        "interpolated": false
       },
       "2026-12-27T00:00": {
-        "travelMin": 236,
+        "travelMin": 237,
         "delayMin": 0,
         "noTrafficMin": 236,
         "distanceMiles": 280.89643979161696,
@@ -781,30 +753,51 @@
         "interpolated": true
       },
       "2026-12-28T15:00": {
-        "travelMin": 246,
+        "travelMin": 245,
         "delayMin": 0,
         "noTrafficMin": 237,
         "distanceMiles": 281.07104509663566,
         "interpolated": true
+      },
+      "2026-12-28T16:00": {
+        "travelMin": 246,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 281.07104509663566,
+        "interpolated": true
+      },
+      "2026-12-28T18:00": {
+        "travelMin": 243,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-28T19:00": {
+        "travelMin": 241,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-28T21:00": {
+        "travelMin": 237,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
+      },
+      "2026-12-28T22:00": {
+        "travelMin": 237,
+        "delayMin": 0,
+        "noTrafficMin": 236,
+        "distanceMiles": 280.89643979161696,
+        "interpolated": true
       }
     },
     "i90_wb": {
-      "2026-12-26T17:00": {
-        "travelMin": 237,
-        "delayMin": 0,
-        "noTrafficMin": 235,
-        "distanceMiles": 279.5567635011533,
-        "interpolated": false
-      },
-      "2026-12-26T20:00": {
-        "travelMin": 236,
-        "delayMin": 0,
-        "noTrafficMin": 235,
-        "distanceMiles": 279.5567635011533,
-        "interpolated": false
-      },
       "2026-12-26T23:00": {
-        "travelMin": 235,
+        "travelMin": 237,
         "delayMin": 0,
         "noTrafficMin": 235,
         "distanceMiles": 279.5567635011533,
@@ -901,43 +894,29 @@
         "distanceMiles": 279.5567635011533,
         "interpolated": false
       },
-      "2026-12-28T16:00": {
+      "2026-12-28T17:00": {
         "travelMin": 241,
         "delayMin": 0,
         "noTrafficMin": 235,
         "distanceMiles": 279.5567635011533,
         "interpolated": false
       },
-      "2026-12-26T18:00": {
+      "2026-12-28T20:00": {
         "travelMin": 237,
         "delayMin": 0,
         "noTrafficMin": 235,
         "distanceMiles": 279.5567635011533,
-        "interpolated": true
+        "interpolated": false
       },
-      "2026-12-26T19:00": {
-        "travelMin": 236,
-        "delayMin": 0,
-        "noTrafficMin": 235,
-        "distanceMiles": 279.5567635011533,
-        "interpolated": true
-      },
-      "2026-12-26T21:00": {
-        "travelMin": 236,
-        "delayMin": 0,
-        "noTrafficMin": 235,
-        "distanceMiles": 279.5567635011533,
-        "interpolated": true
-      },
-      "2026-12-26T22:00": {
+      "2026-12-28T23:00": {
         "travelMin": 235,
         "delayMin": 0,
         "noTrafficMin": 235,
         "distanceMiles": 279.5567635011533,
-        "interpolated": true
+        "interpolated": false
       },
       "2026-12-27T00:00": {
-        "travelMin": 235,
+        "travelMin": 237,
         "delayMin": 0,
         "noTrafficMin": 235,
         "distanceMiles": 279.5567635011533,
@@ -1120,6 +1099,41 @@
       },
       "2026-12-28T15:00": {
         "travelMin": 243,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-28T16:00": {
+        "travelMin": 242,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-28T18:00": {
+        "travelMin": 240,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-28T19:00": {
+        "travelMin": 238,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-28T21:00": {
+        "travelMin": 236,
+        "delayMin": 0,
+        "noTrafficMin": 235,
+        "distanceMiles": 279.5567635011533,
+        "interpolated": true
+      },
+      "2026-12-28T22:00": {
+        "travelMin": 236,
         "delayMin": 0,
         "noTrafficMin": 235,
         "distanceMiles": 279.5567635011533,
