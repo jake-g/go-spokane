@@ -2,8 +2,8 @@ name: Refresh Optional Live Extras
 
 on:
   schedule:
-    # Hourly at :15 (only fetches & commits when at least one optional secret is set)
-    - cron: "15 * * * *"
+    # 2x/day: 6:45 AM & 6:45 PM PST (7:45a / 7:45p PDT), just before the 7a/7p snapshot
+    - cron: "45 2,14 * * *"
   workflow_dispatch:
 
 permissions:

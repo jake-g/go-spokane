@@ -2,8 +2,8 @@ name: Scheduled Snapshot
 
 on:
   schedule:
-    # 3x/day: 6:00 AM, 12:00 PM, 6:00 PM PST (7a / 1p / 7p PDT)
-    - cron: "0 14,20,2 * * *"
+    # 2x/day: 7:00 AM & 7:00 PM PST (8a / 8p PDT)
+    - cron: "0 3,15 * * *"
   workflow_dispatch:
 
 permissions:

@@ -680,14 +680,14 @@
             &nbsp;<button type="button" class="linkbtn" id="toggle-detours">[detours]</button>
           </div>
           <div>
-            <span id="updated-at" title="Live browser fetch: WSDOT pass/alerts/cams, NWS, Open-Meteo, NWAC, Amtrak. Reload or click go anytime for fresh data. Hourly GitHub Actions cache (live.json): TomTom I-90 traffic, EIA weekly gas, WSDOT segment travel times.">loading…</span>
+            <span id="updated-at" title="Live browser fetch: WSDOT pass/alerts/cams, NWS, Open-Meteo, NWAC, Amtrak. Reload or click go anytime for fresh data. Twice-daily GitHub Actions cache (live.json, 7a/7p PST): TomTom I-90 traffic, EIA weekly gas, WSDOT segment travel times.">loading…</span>
             <button type="button" class="linkbtn" id="toggle-fresh" title="How freshness works">[?]</button>
             &nbsp;<span class="sources" id="source-pills"></span>
           </div>
         </div>
 
         <section class="drawer" id="fresh-panel" hidden>
-          <strong>Refresh cadence:</strong> Reloading the page or clicking <strong>go</strong> immediately fetches fresh live data in your browser from WSDOT (pass, alerts, cams), NWS, Open-Meteo, Air Quality, NWAC, and Amtrak. Because API keys stay hidden in GitHub Secrets, <code>live.json</code> (TomTom I-90 traffic, WSDOT segment travel times, and EIA weekly gas) is refreshed <strong>hourly</strong> by GitHub Actions — its timestamp is shown after <code>cache</code>.
+          <strong>Refresh cadence:</strong> Reloading the page or clicking <strong>go</strong> immediately fetches fresh live data in your browser from WSDOT (pass, alerts, cams), NWS, Open-Meteo, Air Quality, NWAC, and Amtrak. Because API keys stay hidden in GitHub Secrets, <code>live.json</code> (TomTom I-90 traffic, WSDOT segment travel times, and EIA weekly gas) is refreshed <strong>twice daily</strong> (~7a / 7p PST) by GitHub Actions — its timestamp is shown after <code>cache</code>.
         </section>
 
         <!-- Critical warnings banner (ONLY shown when a severe/blocking issue exists) -->
@@ -790,7 +790,7 @@
           </div>
           <div class="keys-grid">
             <div>
-              <label for="key-tomtom">TomTom Routing key (only needed for live custom routes; I-90 uses hourly <code>live.json</code> cache)</label>
+              <label for="key-tomtom">TomTom Routing key (only needed for live custom routes; I-90 uses twice-daily <code>live.json</code> cache)</label>
               <input id="key-tomtom" type="password" placeholder="leave blank to use cache/model" autocomplete="off" />
             </div>
             <div>
@@ -1093,7 +1093,7 @@
                 <table>
                   <thead><tr><th>Factor</th><th>Delay adder</th><th>Risk pts</th><th>Source / notes</th></tr></thead>
                   <tbody>
-                    <tr><td>Metro / ski traffic</td><td class="num">0 to +55m</td><td class="num">0 to +16</td><td>TomTom <code>departAt</code> (hourly <code>live.json</code> for I-90 or browser key); else direction-aware curve + WSDOT live delta</td></tr>
+                    <tr><td>Metro / ski traffic</td><td class="num">0 to +55m</td><td class="num">0 to +16</td><td>TomTom <code>departAt</code> (twice-daily <code>live.json</code> for I-90 or browser key); else direction-aware curve + WSDOT live delta</td></tr>
                     <tr><td>Pass / Gorge snow</td><td class="num">+10 to +65m</td><td class="num">+16 to +55</td><td>Open-Meteo hourly snowfall at pass ETA</td></tr>
                     <tr><td>Freezing rain / black ice</td><td class="num">+25 to +45m</td><td class="num">+30 to +50</td><td>WMO freezing codes or rain &le; 33&deg;F at pass</td></tr>
                     <tr><td>WSDOT pass restrictions</td><td class="num">+5 to +47m</td><td class="num">+8 to +56</td><td>Active direction (EB/WB): traction, chains (AWD/4WD exempt vs. all), slush/snow/ice</td></tr>
@@ -1125,7 +1125,7 @@
             <div class="panel-title">
               <span>Logged snapshots (<code>data/log.tsv</code>)</span>
               <span class="panel-tools">
-                <span>3&times;/day (am / mid / pm) · re-runs in a slot update in place</span>
+                <span>2&times;/day (am / pm · 7a &amp; 7p PST) · re-runs in a slot update in place</span>
                 <a href="data/log.tsv" download="go-spokane-log.tsv">[download log.tsv]</a>
               </span>
             </div>

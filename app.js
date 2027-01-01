@@ -3183,7 +3183,7 @@
 
     function renderHourlyTable() {
       const r = state.report; const b = state.bundle; const mult = state.tripMult;
-      $('matrix-note').textContent = (b.status.traffic === 'tomtom-cache' ? 'traffic: TomTom predictive (hourly cache, 48h)'
+      $('matrix-note').textContent = (b.status.traffic === 'tomtom-cache' ? 'traffic: TomTom predictive (cached 2x/day, 48h)'
         : b.tomtom ? 'traffic: TomTom live/predictive'
         : b.status.traffic === 'wsdot+model' ? 'traffic: WSDOT snapshot + modeled'
         : 'traffic: modeled') + ' · ★ = best · ☾ = dark pass';
@@ -3504,8 +3504,8 @@
         ['Open-Meteo hourly forecast', b.status.meteo, 'live on load / go (browser)'],
         ['NWAC avalanche danger', b.status.nwac, 'live on load / go (browser)'],
         ['Amtraker v3 (#8 / #7)', b.status.amtrak || 'n/a', 'live on load / go (browser)'],
-        ['TomTom predictive traffic', b.status.traffic, 'hourly via Actions (live.json, 48h)'],
-        ['WSDOT segment travel times', tt ? 'ok' : 'none', 'hourly via Actions (live.json)'],
+        ['TomTom predictive traffic', b.status.traffic, '2x/day via Actions (live.json, 48h)'],
+        ['WSDOT segment travel times', tt ? 'ok' : 'none', '2x/day via Actions (live.json)'],
         ['EIA weekly regular gas', b.gas && b.gas.live ? `ok (${b.gas.period || ''})` : 'fallback', 'weekly (cached 12h in live.json)'],
       ];
       $('sources-detail').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Feed</th><th>Status</th><th>Cadence</th></tr></thead><tbody>` +
@@ -3678,7 +3678,7 @@
       const box = $('history-detail'); if (!box) return;
       const all = historyRowsCache;
       if (!all.length) {
-        box.innerHTML = '<div class="muted">No logged snapshots yet. Run <code>npm run snapshot</code> or let GitHub Actions log 3&times;/day.</div>';
+        box.innerHTML = '<div class="muted">No logged snapshots yet. Run <code>npm run snapshot</code> or let GitHub Actions log 2&times;/day.</div>';
         return;
       }
       const routeKeys = [...new Set(all.map((r) => `${r.route} (${r.corridor})`))];
@@ -3741,7 +3741,7 @@
           `<div><div class="panel-title"><span>Drive time &amp; pass temp</span><span class="panel-tools">dashed = pass &deg;F</span></div><div class="svg-box">${renderHistoryTrendSvg(rows)}</div></div>` +
           `</div>` +
           (rows.length >= 4 ? `<div class="panel"><div class="panel-title"><span>Average risk by day &amp; time of day</span><span class="panel-tools">PT</span></div><div class="svg-box">${renderHistoryHeatmapSvg(rows)}</div></div>` : '')
-        : `<p class="hint" style="margin:6px 0 10px">Trend charts appear automatically once at least 2 snapshots are logged (day &times; time heatmap at 4+). GitHub Actions appends a row at 6:00a, 12:00p, and 6:00p PT daily, or run <code>npm run snapshot</code> locally.</p>`;
+        : `<p class="hint" style="margin:6px 0 10px">Trend charts appear automatically once at least 2 snapshots are logged (day &times; time heatmap at 4+). GitHub Actions logs a row at 7:00a and 7:00p PST daily, or run <code>npm run snapshot</code> locally.</p>`;
 
       const recent = [...rows].reverse().slice(0, 90);
       box.innerHTML = filterHtml + kpisHtml + trendsHtml +
